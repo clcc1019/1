@@ -1,0 +1,14 @@
+[Unit]
+Description=????????
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/shop/backend
+ExecStart=/usr/bin/python3 /opt/shop/backend/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

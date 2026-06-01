@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>购物返利 - 客户端使用教程</title>
+<style>
+@media print { body { margin: 0; } .page-break { page-break-before: always; } .no-print { display:none; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; color: #1e293b; background: #f8fafc; line-height: 1.8; }
+.container { max-width: 720px; margin: 0 auto; background: #fff; padding: 60px 50px; min-height: 100vh; }
+h1 { font-size: 32px; color: #6366f1; margin-bottom: 4px; font-weight: 800; }
+.subtitle { color: #94a3b8; font-size: 15px; margin-bottom: 36px; }
+h2 { font-size: 22px; color: #1e293b; margin: 40px 0 14px; padding-bottom: 10px; border-bottom: 2px solid #6366f1; font-weight: 700; }
+h3 { font-size: 17px; color: #475569; margin: 24px 0 8px; font-weight: 600; }
+p { margin-bottom: 10px; font-size: 14px; color: #334155; }
+ul, ol { margin: 6px 0 14px 22px; }
+li { margin-bottom: 5px; font-size: 14px; color: #475569; }
+code { background: #eef2ff; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+.note { background: #eef2ff; border-left: 4px solid #6366f1; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13px; }
+.warn { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13px; }
+.step { display: flex; gap: 14px; margin: 14px 0; align-items: flex-start; }
+.step-num { width: 28px; height: 28px; background: #6366f1; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.step p { margin-bottom: 0; }
+.toc { background: #f1f5f9; padding: 20px 24px; border-radius: 10px; margin: 28px 0; }
+.toc a { color: #6366f1; text-decoration: none; font-size: 13px; display: block; padding: 3px 0; }
+.btn-print { position: fixed; top: 16px; right: 16px; background: #6366f1; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 600; z-index: 999; box-shadow: 0 2px 8px rgba(99,102,241,.3); }
+.btn-print:hover { background: #4f46e5; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+th { background: #f1f5f9; color: #475569; padding: 8px 12px; text-align: left; font-weight: 600; }
+td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; }
+img.demo { max-width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; margin: 12px 0 18px; display: block; }
+</style>
+</head>
+<body>
+<button class="btn-print no-print" onclick="window.print()">打印 / 保存PDF</button>
+<div class="container">
+
+<h1>购物返利</h1>
+<p class="subtitle">客户端使用教程</p>
+
+<div class="toc">
+<strong style="font-size:14px;color:#1e293b;">目录</strong>
+<a href="#intro">1. 快速开始</a>
+<a href="#register">2. 注册与登录</a>
+<a href="#shop">3. 商城购物</a>
+<a href="#rebate">4. 返利与邀请</a>
+<a href="#coupon">5. 优惠券</a>
+<a href="#app">6. APP 安装与设置</a>
+<a href="#faq">7. 常见问题</a>
+</div>
+
+<!-- ====== 1 ====== -->
+<h2 id="intro">1. 快速开始</h2>
+<p>购物返利是一个「消费即返利」的平台。你购物消费后，邀请你的好友也能获得返利；同样，你邀请的好友购物时，你也能赚钱。</p>
+
+<div class="note"><strong>测试账号：</strong>手机号 <code>test</code>，密码 <code>test123</code></div>
+<img class="demo" src="screenshots/01-login.png" alt="登录页面">
+
+<!-- ====== 2 ====== -->
+<div class="page-break"></div>
+<h2 id="register">2. 注册与登录</h2>
+
+<h3>2.1 注册账号</h3>
+<div class="step"><div class="step-num">1</div><p>打开应用后，点击底部「立即注册」</p></div>
+<div class="step"><div class="step-num">2</div><p>输入<strong>手机号</strong>、<strong>密码</strong>（至少6位），可选填昵称</p></div>
+<div class="step"><div class="step-num">3</div><p>如果有邀请码，填写后可绑定邀请关系</p></div>
+<div class="step"><div class="step-num">4</div><p>点击注册，成功后自动登录</p></div>
+
+<img class="demo" src="screenshots/03-register.png" alt="注册页面">
+
+<h3>2.2 登录</h3>
+<p>输入手机号和密码，点击「登录」即可。登录后进入商城仪表盘，包含余额卡片和快捷入口。</p>
+<p>如忘记密码，请联系管理员重置。</p>
+
+<h3>2.3 切换服务器</h3>
+<p>登录页面底部有「服务器设置」按钮。如果 APP 连接不上，点击后在输入框填入服务器地址（咨询管理员获取），点击「保存」即可。</p>
+
+<img class="demo" src="screenshots/02-server.png" alt="服务器设置">
+
+<!-- ====== 3 ====== -->
+<div class="page-break"></div>
+<h2 id="shop">3. 商城购物</h2>
+
+<h3>3.1 浏览商品</h3>
+<p>登录后默认进入「商城」页面，展示所有在售商品。每个商品卡片显示：名称、描述、价格、库存。余额卡片显示当前可用金额。</p>
+
+<img class="demo" src="screenshots/04-dashboard.png" alt="商城仪表盘">
+
+<h3>3.2 下单购买</h3>
+<div class="step"><div class="step-num">1</div><p>点击商品的「立即购买」按钮</p></div>
+<div class="step"><div class="step-num">2</div><p>弹窗显示商品信息和价格，可选填优惠券码</p></div>
+<div class="step"><div class="step-num">3</div><p>点击「直接购买」（或填券后点「使用」），下单成功</p></div>
+
+<img class="demo" src="screenshots/05-purchase.png" alt="购买弹窗">
+
+<h3>3.3 查看订单</h3>
+<p>点击顶部「订单」标签，查看所有历史订单，包括商品名称、金额、优惠、支付状态和时间。</p>
+
+<img class="demo" src="screenshots/06-orders.png" alt="订单列表">
+
+<div class="note">订单金额会自动减掉优惠券折扣。下单成功后库存自动减少，售罄商品无法购买。</div>
+
+<!-- ====== 4 ====== -->
+<div class="page-break"></div>
+<h2 id="rebate">4. 返利与邀请</h2>
+
+<h3>4.1 如何获得返利</h3>
+<p>当你邀请的好友购物时，系统根据平台设置的返利规则自动给你返利。返利金额直接进入你的余额。</p>
+
+<img class="demo" src="screenshots/09-rebates.png" alt="返利记录">
+
+<table>
+<tr><th>返利模式</th><th>说明</th></tr>
+<tr><td>百分比</td><td>按好友消费金额的一定比例返给你</td></tr>
+<tr><td>固定金额</td><td>好友每笔订单你获得固定返利</td></tr>
+<tr><td>阶梯</td><td>你累计消费越多，返利比例越高</td></tr>
+</table>
+
+<h3>4.2 邀请好友</h3>
+<div class="step"><div class="step-num">1</div><p>点击「邀请」标签，查看你的<strong>邀请码</strong></p></div>
+<div class="step"><div class="step-num">2</div><p>将邀请码分享给好友（微信、短信等）</p></div>
+<div class="step"><div class="step-num">3</div><p>好友注册时填写你的邀请码，即建立邀请关系</p></div>
+<div class="step"><div class="step-num">4</div><p>好友购物后，你在「返利」标签查看收入</p></div>
+
+<img class="demo" src="screenshots/07-invite.png" alt="邀请好友">
+
+<h3>4.3 查看返利记录</h3>
+<p>「返利」标签展示所有返利记录：来源用户、金额、返利类型、时间。</p>
+
+<h3>4.4 余额</h3>
+<p>首页「余额」卡片显示当前可用余额（返利累计 + 管理员充值）。</p>
+
+<!-- ====== 5 ====== -->
+<div class="page-break"></div>
+<h2 id="coupon">5. 优惠券</h2>
+
+<p>优惠券分为两部分，都在「优惠券」标签页：</p>
+
+<h3>5.1 领取优惠券</h3>
+<p>下半部分「可领取优惠券」展示管理员发布的优惠券。找到你想要的，点击「领取」即可获得。</p>
+
+<h3>5.2 我的优惠券</h3>
+<p>上半部分展示你已持有的优惠券，包括券码、折扣值、最低消费要求、有效期。绿色标签表示可用，灰色表示已使用。</p>
+
+<img class="demo" src="screenshots/08-coupons.png" alt="优惠券">
+
+<h3>5.3 使用优惠券</h3>
+<p>购买商品时，在确认弹窗的优惠券码输入框中填写券码（或点击下方可用优惠券自动填入），点击「使用」即可享受折扣。</p>
+
+<table>
+<tr><th>折扣类型</th><th>示例</th></tr>
+<tr><td>百分比</td><td>券码 SUMMER20，折扣 20%，满100可用 → 减 20 元</td></tr>
+<tr><td>固定金额</td><td>券码 NEW50，折扣 50元，满200可用 → 减 50 元</td></tr>
+</table>
+
+<!-- ====== 6 ====== -->
+<div class="page-break"></div>
+<h2 id="app">6. APP 安装与设置</h2>
+
+<h3>6.1 安装 APK</h3>
+<div class="step"><div class="step-num">1</div><p>将 <code>购物返利系统.apk</code> 文件传到手机上（微信/QQ/数据线均可）</p></div>
+<div class="step"><div class="step-num">2</div><p>在手机文件管理器中找到该文件，点击安装</p></div>
+<div class="step"><div class="step-num">3</div><p>如提示「禁止安装未知应用」，前往 <strong>设置 → 安全 → 允许安装未知应用</strong>，开启后再试</p></div>
+<div class="step"><div class="step-num">4</div><p>安装完成后桌面出现应用图标，点击打开</p></div>
+
+<h3>6.2 配置服务器</h3>
+<p>首次打开 APP 需要配置服务器地址：</p>
+<div class="step"><div class="step-num">1</div><p>在登录页面底部点击「服务器设置」</p></div>
+<div class="step"><div class="step-num">2</div><p>输入服务器地址（向管理员获取），如：<code>http://192.168.0.102:5000/api</code></p></div>
+<div class="step"><div class="step-num">3</div><p>点击「保存」，返回登录页正常登录</p></div>
+
+<div class="warn"><strong>注意：</strong>手机和服务器需要连接同一个 WiFi 才能访问内网地址。如需在外网使用，服务器需配置公网访问。</div>
+
+<!-- ====== 7 ====== -->
+<h2 id="faq">7. 常见问题</h2>
+
+<h3>Q: APP 打开显示「网页无法加载」？</h3>
+<p>A: 服务器地址配置错误或服务器未启动。检查「服务器设置」中的地址是否正确，确认服务器已开启。</p>
+
+<h3>Q: 点击购买提示「网络错误」？</h3>
+<p>A: 网络连接失败。确认手机已联网，服务器地址正确。如使用 WiFi，确认和服务器在同一网络。</p>
+
+<h3>Q: 优惠券领取后在哪里看？</h3>
+<p>A: 点击顶部「优惠券」标签，上半部分「我的优惠券」中查看。</p>
+
+<h3>Q: 邀请码在哪里找？</h3>
+<p>A: 点击「邀请」标签，页面顶部显示你的邀请码。</p>
+
+<h3>Q: 返利什么时候到账？</h3>
+<p>A: 好友下单成功后返利立即到账，可在「返利」标签和首页「余额」中查看。</p>
+
+<h3>Q: 忘记密码怎么办？</h3>
+<p>A: 联系管理员帮你重置密码。</p>
+
+<br><br>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:36px 0 16px;">
+<p style="text-align:center;color:#94a3b8;font-size:12px;">购物返利 &mdash; 客户端使用教程</p>
+
+</div>
+</body>
+</html>

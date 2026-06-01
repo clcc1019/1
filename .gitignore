@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+backend/packages/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output
+dist/
+frontend/dist/
+desktop-app/frontend-dist/
+mobile-app/www/
+mobile-app/android/**/build/
+
+# Logs and temporary output
+*.log
+*-out.txt
+*-err.txt
+vite-out.txt
+vite-err.txt
+server_out.txt
+server_err.txt
+
+# Local databases and runtime state
+*.db
+*.db-shm
+*.db-wal
+
+# Generated binaries
+*.apk
+*.exe
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
