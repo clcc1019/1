@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/index/index",
+    "pages/product/product",
+    "pages/dashboard/dashboard",
+    "pages/orders/orders",
+    "pages/coupons/coupons",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarTitleText": "购物返利系统",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home_active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/orders.png",
+        "selectedIconPath": "images/orders_active.png"
+      },
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "个人",
+        "iconPath": "images/my.png",
+        "selectedIconPath": "images/my_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,375 @@
+﻿.page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding-bottom: 120rpx;
+}
+
+/* 个人信息卡片 */
+.profile-card {
+  position: relative;
+  height: 360rpx;
+  margin-bottom: 40rpx;
+}
+
+.profile-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 280rpx;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.profile-content {
+  position: relative;
+  padding: 0 40rpx;
+  margin-top: 60rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 70rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.15);
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.phone {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 功能菜单 */
+.menu-section {
+  margin: 0 40rpx 40rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 8rpx 0;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 30rpx 32rpx;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+.menu-divider {
+  height: 2rpx;
+  background: #f5f5f5;
+  margin: 0 32rpx;
+}
+
+/* 通用区域 */
+.section {
+  margin: 0 40rpx 40rpx;
+}
+
+.section-header {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* 排队卡片 */
+.queue-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.queue-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.queue-row:last-child {
+  border-bottom: none;
+}
+
+.q-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.q-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.q-highlight {
+  color: #667eea;
+  font-weight: 700;
+}
+
+.q-value.active {
+  color: #07c160;
+  font-weight: 700;
+}
+
+.progress-wrap {
+  margin-top: 24rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+/* 邀请卡片 */
+.invite-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.invite-code-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.invite-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.invite-code {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #667eea;
+}
+
+.copy-btn {
+  width: 100%;
+  height: 84rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-radius: 42rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-list {
+  margin-top: 24rpx;
+}
+
+.empty-list {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.empty-list-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.invitee-item {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.invitee-phone {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.invitee-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 返利列表 */
+.rebate-list {
+}
+
+.rebate-item {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.rebate-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.rebate-amount {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #07c160;
+}
+
+.rebate-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.rebate-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 退出登录 */
+.logout-btn {
+  width: calc(100% - 80rpx);
+  margin: 0 40rpx;
+  height: 84rpx;
+  background: #fff;
+  color: #ff4444;
+  border-radius: 42rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: 2rpx solid #ff4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 登录/注册表单（嵌入个人页） ===== */
+.auth-container {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.auth-box {
+  width: 100%;
+  max-width: 600rpx;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 60rpx 50rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.15);
+}
+.auth-logo {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+.auth-logo-text {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #333;
+  display: block;
+}
+.auth-sub {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+  display: block;
+}
+.auth-input {
+  width: 100%;
+  height: 90rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #eee;
+  box-sizing: border-box;
+}
+.auth-input:focus {
+  border-color: #667eea;
+}
+.auth-btn {
+  width: 100%;
+  height: 90rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 90rpx;
+  text-align: center;
+  margin-top: 20rpx;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.35);
+}
+.auth-link {
+  text-align: center;
+  color: #667eea;
+  font-size: 26rpx;
+  margin-top: 36rpx;
+}

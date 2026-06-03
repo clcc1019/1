@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="admin-title">管理中心</view>
+
+  <view class="tab-bar">
+    <view class="tab {{tab == 'users' ? 'active' : ''}}" bindtap="switchTab" data-tab="users">用户</view>
+    <view class="tab {{tab == 'products' ? 'active' : ''}}" bindtap="switchTab" data-tab="products">商品</view>
+    <view class="tab {{tab == 'orders' ? 'active' : ''}}" bindtap="switchTab" data-tab="orders">订单</view>
+    <view class="tab {{tab == 'settings' ? 'active' : ''}}" bindtap="switchTab" data-tab="settings">设置</view>
+  </view>
+
+  <!-- Users Tab -->
+  <view wx:if="{{tab == 'users'}}">
+    <view wx:for="{{users}}" wx:key="id" class="list-item">
+      <view class="list-left">
+        <text class="list-name">{{item.nickname || item.phone}}</text>
+        <text class="list-desc">{{item.phone}} | 余额: ¥{{item.balance_display}} | 邀请: {{item.invited_by || '无'}}</text>
+      </view>
+      <view class="list-actions" wx:if="{{!item.is_admin}}">
+        <button class="btn-xs btn-red" data-id="{{item.id}}" bindtap="addBalance">+余额</button>
+        <button class="btn-xs btn-red" data-id="{{item.id}}" bindtap="resetPwd">重置密码</button>
+      </view>
+    </view>
+    <view class="add-row">
+      <input class="input-sm" placeholder="手机号" value="{{newPhone}}" bindinput="onPhoneInput"/>
+      <button class="btn-xs btn-green" bindtap="addUser">添加用户</button>
+    </view>
+  </view>
+
+  <!-- Products Tab -->
+  <view wx:if="{{tab == 'products'}}">
+    <view wx:for="{{products}}" wx:key="id" class="list-item">
+      <view class="list-left">
+        <text class="list-name">{{item.name}}</text>
+        <text class="list-desc">¥{{item.price}} | 库存: {{item.stock}}</text>
+      </view>
+      <button class="btn-xs btn-red" data-id="{{item.id}}" bindtap="deleteProduct">删除</button>
+    </view>
+    <view class="form-card">
+      <input class="input" placeholder="商品名称" value="{{pName}}" bindinput="onPName"/>
+      <input class="input" placeholder="价格" value="{{pPrice}}" bindinput="onPPrice"/>
+      <input class="input" placeholder="库存" value="{{pStock}}" bindinput="onPStock"/>
+      <input class="input" placeholder="商品描述" value="{{pDesc}}" bindinput="onPDesc"/>
+      <button class="btn-primary" bindtap="addProduct">添加商品</button>
+    </view>
+  </view>
+
+  <!-- Orders Tab -->
+  <view wx:if="{{tab == 'orders'}}">
+    <view wx:for="{{orders}}" wx:key="id" class="list-item">
+      <view class="list-left">
+        <text class="list-name">订单 #{{item.id}} - 用户 {{item.user_id}}</text>
+        <text class="list-desc">商品: {{item.product_id}} | ¥{{item.amount}} | {{item.created_at}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Settings Tab -->
+  <view wx:if="{{tab == 'settings'}}">
+    <view class="form-card">
+      <view class="setting-row" wx:for="{{settings}}" wx:key="key">
+        <text class="setting-label">{{item.key}}</text>
+        <input class="input-sm" value="{{item.value}}" data-key="{{item.key}}" bindinput="onSettingChange"/>
+      </view>
+    </view>
+    <button class="btn-primary" bindtap="saveSettings">保存设置</button>
+  </view>
+</view>

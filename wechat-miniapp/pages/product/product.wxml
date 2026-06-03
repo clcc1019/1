@@ -1,0 +1,51 @@
+﻿<view class="page">
+  <view wx:if="{{loading}}">
+    <view class="loading">
+      <text class="loading-icon">🌀</text>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !product}}">
+    <view class="empty">
+      <text class="empty-icon">🎁</text>
+      <text class="empty-text">商品不存在或已下架</text>
+      <button class="btn-back" bindtap="goBack">返回首页</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && product}}">
+    <view class="product-image-wrap">
+      <image class="product-image" src="{{product._img}}" mode="aspectFill" binderror="imgError" />
+      <view class="image-overlay"></view>
+    </view>
+
+    <view class="product-info-section">
+      <text class="product-name">{{product.name}}</text>
+      <view class="price-row">
+        <text class="product-price">¥{{product.price}}</text>
+        <view wx:if="{{product.stock !== undefined}}" class="stock-badge">
+          <text class="stock-text">库存: {{product.stock}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{product.description}}" class="desc-section">
+      <view class="section-label">📑 商品描述</view>
+      <text class="product-desc">{{product.description}}</text>
+    </view>
+
+    <view class="buy-fixed-bar">
+      <view class="price-display">
+        <text class="price-label">售价</text>
+        <text class="price-value">¥{{product.price}}</text>
+      </view>
+      <button wx:if="{{loggedIn}}" class="buy-btn" bindtap="buyProduct" loading="{{buying}}" disabled="{{buying}}">
+        {{buying ? "购买中..." : "立即购买"}}
+      </button>
+      <button wx:else class="buy-btn login-to-buy" bindtap="goLogin">
+        登录购买
+      </button>
+    </view>
+  </view>
+</view>

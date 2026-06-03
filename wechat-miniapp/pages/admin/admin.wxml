@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="header">管理中心</view>
+
+  <view class="tabs">
+    <view class="tab {{tab == 'users' ? 'active' : ''}}" bindtap="switchTab" data-tab="users">用户</view>
+    <view class="tab {{tab == 'products' ? 'active' : ''}}" bindtap="switchTab" data-tab="products">商品</view>
+    <view class="tab {{tab == 'orders' ? 'active' : ''}}" bindtap="switchTab" data-tab="orders">订单</view>
+  </view>
+
+  <!-- 用户 -->
+  <view wx:if="{{tab == 'users'}}" class="content">
+    <view class="add-box">
+      <input class="input" placeholder="手机号" value="{{newPhone}}" bindinput="onPhoneInput"/>
+      <input class="input" placeholder="密码" value="{{newPwd}}" bindinput="onPwdInput"/>
+      <button class="btn" bindtap="addUser">添加用户</button>
+    </view>
+
+    <view wx:for="{{users}}" wx:key="id" class="user-item">
+      <view class="user-info">
+        <text class="user-name">{{item.nickname || item.phone}}</text>
+        <text class="user-meta">{{item.phone}} | 余额: ¥{{item.balance_display}} | 邀请: {{item.invited_by || '无'}}</text>
+      </view>
+      <view wx:if="{{!item.is_admin}}" class="user-actions">
+        <button class="btn-sm btn-green" data-id="{{item.id}}" bindtap="addBalance">+余额</button>
+        <button class="btn-sm btn-blue" data-id="{{item.id}}" bindtap="resetPwd">重置</button>
+        <button class="btn-sm btn-red" data-id="{{item.id}}" bindtap="deleteUser">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品 -->
+  <view wx:if="{{tab == 'products'}}" class="content">
+    <view class="add-box">
+      <view class="upload-section" bindtap="chooseImage">
+        <image wx:if="{{pImage}}" src="{{pImage}}" class="preview-img"></image>
+        <view wx:else class="upload-placeholder">
+          <text>+</text>
+          <text>上传图片</text>
+        </view>
+      </view>
+      <input class="input" placeholder="商品名称" value="{{pName}}" bindinput="onPNameInput"/>
+      <input class="input" placeholder="价格" value="{{pPrice}}" bindinput="onPPriceInput"/>
+      <input class="input" placeholder="库存" value="{{pStock}}" bindinput="onPStockInput"/>
+      <button class="btn" bindtap="addProduct">添加商品</button>
+    </view>
+
+    <view wx:for="{{products}}" wx:key="id" class="product-item">
+      <image wx:if="{{item.image}}" src="{{api.imgUrl(item.image)}}" class="prod-img"></image>
+      <view class="prod-info">
+        <text class="prod-name">{{item.name}}</text>
+        <text class="prod-price">¥{{item.price}} | 库存: {{item.stock}}</text>
+      </view>
+      <button class="btn-sm btn-red" data-id="{{item.id}}" bindtap="deleteProduct">删除</button>
+    </view>
+  </view>
+
+  <!-- 订单 -->
+  <view wx:if="{{tab == 'orders'}}" class="content">
+    <view wx:for="{{orders}}" wx:key="id" class="order-item">
+      <text class="order-title">订单 #{{item.id}} - 用户 {{item.user_id}}</text>
+      <text class="order-meta">商品: {{item.product_id}} | ¥{{item.amount}} | {{item.created_at}}</text>
+    </view>
+  </view>
+</view>

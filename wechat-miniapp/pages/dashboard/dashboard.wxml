@@ -1,0 +1,123 @@
+﻿<view class="page">
+  <!-- ===== 未登录：登录/注册表单 ===== -->
+  <view wx:if="{{!loggedIn}}" class="auth-container">
+    <view class="auth-box">
+      <view class="auth-logo">
+        <text class="auth-logo-text">{{mode == 'login' ? '欢迎回来' : '注册账号'}}</text>
+        <text class="auth-sub">{{mode == 'login' ? '登录您的账户' : '加入购物返利系统'}}</text>
+      </view>
+
+      <input class="auth-input" placeholder="手机号" value="{{phone}}" bindinput="onPhoneInput"/>
+      <input class="auth-input" placeholder="密码" value="{{password}}" bindinput="onPasswordInput" password="true"/>
+
+      <input wx:if="{{mode == 'register'}}" class="auth-input" placeholder="邀请码（选填）" value="{{inviteCode}}" bindinput="onInviteInput"/>
+
+      <button class="auth-btn" bindtap="{{mode == 'login' ? 'doLogin' : 'doRegister'}}" loading="{{loading}}">
+        {{mode == 'login' ? '登录' : '注册'}}
+      </button>
+
+      <view class="auth-link" bindtap="switchMode">
+        {{mode == 'login' ? '没有账户？点击注册' : '已有账户？点击登录'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 已登录：个人主页 ===== -->
+  <view wx:if="{{loggedIn}}">
+    <!-- 个人信息卡片 -->
+    <view class="profile-card">
+      <view class="profile-bg"></view>
+      <view class="profile-content">
+        <view class="avatar">{{avatar}}</view>
+        <view class="profile-info">
+          <text class="nickname">{{nickname}}</text>
+          <text class="phone">{{phoneDisplay}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-section">
+      <view class="menu-item" bindtap="goAdmin" wx:if="{{isAdmin}}">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">管理中心</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+    </view>
+
+    <!-- 链式排队 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">📳 链式排队</text>
+      </view>
+      <view class="queue-card">
+        <view class="queue-row">
+          <text class="q-label">我的位置</text>
+          <text class="q-value q-highlight">{{chainInfo.my_position ? "第" + chainInfo.my_position.position + " 位" : "未排队"}}</text>
+        </view>
+        <view class="queue-row">
+          <text class="q-label">状态</text>
+          <text class="q-value {{chainInfo.my_position && chainInfo.my_position.status == 'active' ? 'active' : ''}}">
+            {{chainInfo.my_position && chainInfo.my_position.status == 'active' ? '正在分红中' : (chainInfo.my_position && chainInfo.my_position.status == 'exited' ? '已退出' : '等待中')}}
+          </text>
+        </view>
+        <view class="queue-row" wx:if="{{chainInfo.my_position}}">
+          <text class="q-label">已收分红</text>
+          <text class="q-value">{{chainInfo.my_position.payments_received || 0}} / {{chainInfo.my_position.payouts_needed || 5}} 笔</text>
+        </view>
+      </view>
+      <view class="progress-wrap" wx:if="{{chainInfo.my_position}}">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{(chainInfo.my_position.payments_received || 0) / (chainInfo.my_position.payouts_needed || 5) * 100}}%"></view>
+        </view>
+        <view class="progress-label">{{chainInfo.my_position.payments_received || 0}}/{{chainInfo.my_position.payouts_needed || 5}}</view>
+      </view>
+    </view>
+
+    <!-- 我的推广 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">👃 我的推广</text>
+      </view>
+      <view class="invite-card">
+        <view class="invite-code-row">
+          <text class="invite-label">邀请码</text>
+          <text class="invite-code">{{inviteCodeDisplay}}</text>
+        </view>
+        <button class="copy-btn" bindtap="copyInvite">复制邀请码</button>
+      </view>
+      <view class="invite-list">
+        <view wx:if="{{invitees.length === 0}}" class="empty-list">
+          <text class="empty-list-text">暂无邀请记录</text>
+        </view>
+        <view wx:for="{{invitees}}" wx:key="id" class="invitee-item">
+          <text class="invitee-phone">{{item.phone}}</text>
+          <text class="invitee-date">{{item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近返利 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">💰 最近返利</text>
+      </view>
+      <view class="rebate-list">
+        <view wx:if="{{rebates.length === 0}}" class="empty-list">
+          <text class="empty-list-text">暂无返利记录</text>
+        </view>
+        <view wx:for="{{rebates}}" wx:key="id" class="rebate-item">
+          <view class="rebate-left">
+            <text class="rebate-amount">+¥{{item.amount}}</text>
+            <text class="rebate-desc">来自订单 #{{item.order_id}}</text>
+          </view>
+          <text class="rebate-time">{{item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

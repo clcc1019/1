@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="login-box" wx:if="{{mode == 'login'}}">
+    <view class="logo">
+      <text class="logo-text">购物返利系统</text>
+    </view>
+    <input class="input" placeholder="手机号" value="{{phone}}" bindinput="onPhoneInput"/>
+    <input class="input" placeholder="密码" value="{{password}}" bindinput="onPasswordInput" password="true"/>
+    <button class="btn" bindtap="doLogin" loading="{{loading}}">登录</button>
+    <view class="link" bindtap="switchMode">没有账号？点击注册</view>
+  </view>
+
+  <view class="login-box" wx:if="{{mode == 'register'}}">
+    <view class="logo">
+      <text class="logo-text">注册账号</text>
+    </view>
+    <input class="input" placeholder="手机号" value="{{phone}}" bindinput="onPhoneInput"/>
+    <input class="input" placeholder="密码" value="{{password}}" bindinput="onPasswordInput" password="true"/>
+    <input class="input" placeholder="邀请码（选填）" value="{{inviteCode}}" bindinput="onInviteInput"/>
+    <button class="btn" bindtap="doRegister" loading="{{loading}}">注册</button>
+    <view class="link" bindtap="switchMode">已有账号？点击登录</view>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+﻿<view class="page">
+  <view class="header-section">
+    <view class="header-top">
+      <text class="logo-text">购物返利系统</text>
+      <view wx:if="{{loggedIn}}" class="balance">
+        <text>余额: ¥{{balance}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="admin-btn" wx:if="{{loggedIn && isAdmin}}" bindtap="goAdmin">
+    <text>管理中心</text>
+    <text>›</text>
+  </view>
+
+  <view class="section-title">商品列表</view>
+  <view class="product-list">
+    <view wx:if="{{products.length == 0}}" class="empty">暂无商品</view>
+    <view wx:for="{{products}}" wx:key="id" class="product-item" data-id="{{item.id}}" bindtap="goProduct">
+      <image class="product-img" src="{{item._img}}" mode="aspectFill" binderror="imgError" data-idx="{{index}}"/>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 未登录：内嵌登录/注册表单 ===== -->
+  <view wx:if="{{!loggedIn}}" class="home-auth-section">
+    <view class="home-auth-box">
+      <view class="home-auth-header">
+        <text class="home-auth-title">{{mode == 'login' ? '登录账户' : '注册账号'}}</text>
+        <text class="home-auth-sub">{{mode == 'login' ? '登录后即可购买商品' : '加入购物返利系统'}}</text>
+      </view>
+
+      <input class="home-auth-input" placeholder="手机号" value="{{phone}}" bindinput="onPhoneInput"/>
+      <input class="home-auth-input" placeholder="密码" value="{{password}}" bindinput="onPasswordInput" password="true"/>
+
+      <input wx:if="{{mode == 'register'}}" class="home-auth-input" placeholder="邀请码（选填）" value="{{inviteCode}}" bindinput="onInviteInput"/>
+
+      <button class="home-auth-btn" bindtap="{{mode == 'login' ? 'doLogin' : 'doRegister'}}" loading="{{loading}}">
+        {{mode == 'login' ? '登录' : '注册'}}
+      </button>
+
+      <view class="home-auth-link" bindtap="switchMode">
+        {{mode == 'login' ? '没有账户？点击注册' : '已有账户？点击登录'}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+.container {
+  min-height: 100vh;
+  background-color: #fff;
+  padding: 100rpx 40rpx;
+}
+.login-box {
+  background: #fff;
+}
+.logo {
+  text-align: center;
+  margin-bottom: 80rpx;
+}
+.logo-text {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ff4444;
+}
+.input {
+  width: 100%;
+  height: 90rpx;
+  background: #f8f8f8;
+  border-radius: 10rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  margin-bottom: 24rpx;
+}
+.btn {
+  width: 100%;
+  height: 90rpx;
+  background: #ff4444;
+  color: #fff;
+  border-radius: 45rpx;
+  font-size: 30rpx;
+  margin-top: 20rpx;
+}
+.link {
+  text-align: center;
+  color: #ff4444;
+  font-size: 26rpx;
+  margin-top: 40rpx;
+}

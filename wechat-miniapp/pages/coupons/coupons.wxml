@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="section-title">我的优惠券</view>
+  <view wx:if="{{myCoupons.length === 0 && availableCoupons.length === 0}}" class="empty">暂无优惠券</view>
+  
+  <view wx:if="{{availableCoupons.length > 0}}">
+    <view class="sub-title">可领取</view>
+    <view wx:for="{{availableCoupons}}" wx:key="id" class="coupon-card">
+      <view class="coupon-left">
+        <text class="coupon-value">{{item.discount_value}}{{item.discount_type == 'percentage' ? '%' : '元'}}</text>
+        <text class="coupon-code">{{item.code}}</text>
+      </view>
+      <button class="btn-claim" data-code="{{item.code}}" bindtap="claimCoupon">领取</button>
+    </view>
+  </view>
+
+  <view wx:if="{{myCoupons.length > 0}}">
+    <view class="sub-title">已领取</view>
+    <view wx:for="{{myCoupons}}" wx:key="id" class="coupon-card used">
+      <view class="coupon-left">
+        <text class="coupon-value">{{item.discount_value}}{{item.discount_type == 'percentage' ? '%' : '元'}}</text>
+        <text class="coupon-code">{{item.code}}</text>
+      </view>
+      <text class="coupon-used">{{item.used ? '已使用' : '未使用'}}</text>
+    </view>
+  </view>
+</view>
